@@ -183,52 +183,93 @@ Item {
         acceptedButtons: Qt.NoButton
         enabled: true
 
-        onWheel: function (wheel) {
-            if (!config.WheelScrollSwitches) return;
+		// only this function changed
+		onWheel: function(wheel) {
+			if (!config.WheelScrollSwitches) return;
 
-            let button = null;
-            if (Object.keys(desktopButtonMap).length > 0) {
-                for (var i = 0; i < desktopInfoList.count; i++) {
-                    button = desktopButtonMap[desktopInfoList.get(i).uuid];
-                    if (button && button.isCurrent) {
-                        break;
-                    }
-                }
-            }
+			let invert = config.WheelInvertDirection;
+			invert = Common.LayoutProps.isVerticalOrientation ? !invert : invert;
 
-            if (!button) {
-                console.log("No current desktop button found!");
-                return;
-            }
+			let direction = 0;
 
-            let invert = config.WheelInvertDirection;
-            invert = Common.LayoutProps.isVerticalOrientation ? !invert : invert;
-            let wrap = config.WheelWrapAround;
+			if (wheel.angleDelta.y > 0) {
+				direction = invert ? -1 : 1;
+			} else if (wheel.angleDelta.y < 0) {
+				direction = invert ? 1 : -1;
+			} else {
+				return;
+			}
 
-            if (wheel.angleDelta.y > 0) {  // Scroll up
-                if (invert) {
-                    if (!button.isFirst || wrap) {
-                        previousDesktop();
-                    }
-                } else {
-                    if (!button.isLast || wrap) {
-                        nextDesktop();
-                    }
-                }
-            } else if (wheel.angleDelta.y < 0) {  // Scroll down
-                if (invert) {
-                    if (!button.isLast || wrap) {
-                        nextDesktop();
-                    }
-                } else {
-                    if (!button.isFirst || wrap) {
-                        previousDesktop();
-                    }
-                }
-            }
+			// if ShowOnlyOccupied is disabled, disable the scroll feature.
+			if (!config.ShowOnlyOccupied) {
+				let button = null;
 
-            wheel.accepted = true;
-        }
+				for (let i = 0; i < desktopInfoList.count; i++) {
+					button = desktopButtonMap[desktopInfoList.get(i).uuid];
+					if (button && button.isCurrent)
+						break;
+					button = null;
+				}
+
+				if (!button) return;
+
+				let wrap = config.WheelWrapAround;
+
+				if (direction > 0) {
+					if (!button.isLast || wrap)
+						nextDesktop();
+				} else {
+					if (!button.isFirst || wrap)
+						previousDesktop();
+				}
+
+				wheel.accepted = true;
+				return;
+			}
+
+			let occupied = [];
+
+			for (let i = 0; i < desktopInfoList.count; i++) {
+				let desktop = desktopInfoList.get(i);
+
+				if (desktop.has_windows || desktop.is_current) {
+					occupied.push(desktop);
+				}
+			}
+
+			if (occupied.length <= 1) {
+				wheel.accepted = true;
+				return;
+			}
+
+			let currentIndex = occupied.findIndex(
+				desktop => desktop.is_current
+			);
+
+			if (currentIndex < 0) {
+				wheel.accepted = true;
+				return;
+			}
+
+			let nextIndex = currentIndex + direction;
+
+			// wrapping
+			if (config.WheelWrapAround) {
+				nextIndex = (nextIndex + occupied.length) % occupied.length;
+			} else {
+				nextIndex = Math.max(
+					0,
+					Math.min(occupied.length - 1, nextIndex)
+				);
+			}
+
+			// switch only if destination is different
+			if (nextIndex !== currentIndex) {
+				container.switchToDesktop(occupied[nextIndex].id + 1);
+			}
+
+			wheel.accepted = true;
+		}
     }
 
     onDesktopButtonClicked: function (number) {

@@ -1,6 +1,6 @@
 {
   "KPlugin": {
-    "Name": "Virtual Desktop Bar",
+    "Name": "Virtual Desktop Bar (Occupied Scroll)",
     "Description": "Manage your virtual desktops",
     "Icon": "virtualdesktopbar",
 
@@ -31,7 +31,7 @@
   "X-Plasma-MainScript": "ui/main.qml",
 
   "X-Plasma-Provides": [
-    "org.kde.plasma.virtualdesktops"
+    "org.kde.plasma.virtualdesktopbar.occupiedscroll"
   ],
 
   "X-Plasma-RequiredExtensions": [
