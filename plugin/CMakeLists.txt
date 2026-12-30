@@ -9,13 +9,13 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 set(CMAKE_AUTOUIC ON)
 
-add_library(virtualdesktopbar SHARED ${virtualdesktopbar_SRCS})
+add_library(virtualdesktopbaroccupiedscroll SHARED ${virtualdesktopbar_SRCS})
 
-target_include_directories(virtualdesktopbar PRIVATE
+target_include_directories(virtualdesktopbaroccupiedscroll PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}
 )
 
-target_link_libraries(virtualdesktopbar
+target_link_libraries(virtualdesktopbaroccupiedscroll
         Qt::Core
         Qt::DBus
         Qt::Qml
@@ -28,5 +28,5 @@ target_link_libraries(virtualdesktopbar
         Plasma::Activities
 )
 
-install(TARGETS virtualdesktopbar DESTINATION ${KDE_INSTALL_QMLDIR}/org/kde/plasma/virtualdesktopbar)
-install(FILES qmldir DESTINATION ${KDE_INSTALL_QMLDIR}/org/kde/plasma/virtualdesktopbar)
+install(TARGETS virtualdesktopbaroccupiedscroll DESTINATION ${KDE_INSTALL_QMLDIR}/org/kde/plasma/virtualdesktopbaroccupiedscroll)
+install(FILES qmldir DESTINATION ${KDE_INSTALL_QMLDIR}/org/kde/plasma/virtualdesktopbaroccupiedscroll)

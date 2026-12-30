@@ -9,7 +9,7 @@ class VirtualDesktopBarPlugin : public QQmlExtensionPlugin {
 
 public:
     void registerTypes(const char *uri) override {
-        Q_ASSERT(QString::fromUtf8(uri) == QStringLiteral("org.kde.plasma.virtualdesktopbar"));
+        Q_ASSERT(QString::fromUtf8(uri) == QStringLiteral("org.kde.plasma.virtualdesktopbaroccupiedscroll"));
         qmlRegisterType<VirtualDesktopBar>(uri, 1, 0, "VirtualDesktopBar");
     }
 };

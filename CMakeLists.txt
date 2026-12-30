@@ -27,7 +27,7 @@ find_package(PlasmaActivities ${KF6_MIN_VERSION} REQUIRED)
 find_package(KWin REQUIRED)
 
 add_subdirectory(plugin)
-plasma_install_package(package org.kde.plasma.virtualdesktopbar)
+plasma_install_package(package org.kde.plasma.virtualdesktopbar.occupiedscroll)
 
 install(FILES
         ${CMAKE_SOURCE_DIR}/package/contents/icons/hicolor/scalable/apps/virtualdesktopbar.svg

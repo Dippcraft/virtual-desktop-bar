@@ -12,7 +12,7 @@
     "Category": "Windows and Tasks",
     "Version": "1.0.1",
     "License": "GPL",
-    "Id": "org.kde.plasma.virtualdesktopbar",
+    "Id": "org.kde.plasma.virtualdesktopbar.occupiedscroll",
 
     "ServiceTypes": [
       "Plasma/Applet"
@@ -31,7 +31,7 @@
   "X-Plasma-MainScript": "ui/main.qml",
 
   "X-Plasma-Provides": [
-    "org.kde.plasma.virtualdesktopbar.occupiedscroll"
+    "org.kde.plasma.virtualdesktops"
   ],
 
   "X-Plasma-RequiredExtensions": [

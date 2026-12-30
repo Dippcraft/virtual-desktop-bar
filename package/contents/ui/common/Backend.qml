@@ -1,5 +1,5 @@
 import QtQuick
-import org.kde.plasma.virtualdesktopbar 1.0
+import org.kde.plasma.virtualdesktopbaroccupiedscroll 1.0
 
 VirtualDesktopBar {
     id: backend
