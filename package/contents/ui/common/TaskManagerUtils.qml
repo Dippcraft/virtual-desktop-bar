@@ -47,14 +47,29 @@ QtObject {
         return "";
     }
 
-    function hasWindows(desktopUuid, activityId) {
-        if (!desktopUuid) return false;
+	function hasWindows(desktopUuid, activityId) {
+		if (!desktopUuid) return false;
 
-        tasksModel.virtualDesktop = desktopUuid;
-        tasksModel.activity = activityId || "";
+		tasksModel.virtualDesktop = desktopUuid;
+		tasksModel.activity = activityId || "";
 
-        return tasksModel.count > 0;
-    }
+		for (let i = 0; i < tasksModel.count; i++) {
+			const taskIndex = tasksModel.index(i, 0);
+
+			const desktopList = tasksModel.data(taskIndex, TaskManager.AbstractTasksModel.VirtualDesktops);
+
+			// ignore desktop id 0, because it makes all workspaces appear.
+			// desktop id 0 means all-desktop assignment
+			// maybe not a good idea to ignore it, but i don't care
+			if (String(desktopList) === "0") {
+				continue;
+			}
+
+			return true;
+		}
+
+		return false;
+	}
 
     function getWindowsForDesktop(desktopUuid, activityId) {
         const windows = [];
